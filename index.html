@@ -179,7 +179,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           sans-serif;
         letter-spacing: 0.32em;
         text-shadow: 0 1px 6px #041630;
-        color: #ffdc97;
+        color: #ffe5a7;
       }
       .to span {
         width: 5.4em;
@@ -225,7 +225,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         font:
           400 min(12.7cqh, 10.1vw)/1.1 Vibes,
           serif;
-        color: #fff4d0;
+        color: #fffae7;
         text-shadow:
           0 0 9px #ffbc535c,
           0 0 32px #f9963d40,
@@ -279,9 +279,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           filter 0.3s,
           transform 0.25s;
       }
-      #globe:active {
-        transform: scale(0.97);
-      }
       #globe:before,
       #globe:after {
         content: "";
@@ -290,23 +287,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         z-index: -1;
       }
       #globe:before {
-        inset: -11%;
+        inset: -10%;
         background: radial-gradient(
-          ellipse,
-          #fff0ac66 5%,
-          #ffc45938 48%,
-          transparent 69%
+          circle at 50% 45%,
+          #c8f5ff75 29%,
+          #70dfff55 47%,
+          transparent 63%
         );
       }
       #globe:after {
-        bottom: -4%;
-        left: 2%;
-        width: 96%;
-        height: 13%;
+        bottom: -3%;
+        left: 6%;
+        width: 88%;
+        height: 12%;
         background: radial-gradient(
           ellipse,
-          #0a0c29dc 8%,
-          #13224e88 48%,
+          #070e32fa 16%,
+          #0d205ba8 49%,
           transparent 71%
         );
         filter: blur(4px);
@@ -341,13 +338,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         animation-delay: -0.7s;
       }
       .primary {
+        position: relative;
         display: inline-flex;
         justify-content: center;
         align-items: center;
         gap: 0.7em;
         white-space: nowrap;
         color: #fff4d3;
-        background: linear-gradient(#cb2432, #a30c20 85%);
+        background: linear-gradient(#e93748, #bc0c30 85%);
         border: 2px solid #ffe2a2;
         border-radius: 100px;
         box-shadow:
@@ -360,39 +358,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           sans-serif;
         padding: 0 28px;
         min-height: 53px;
-        transition:
-          transform 0.25s,
-          filter 0.25s;
-      }
-      #open {
-        position: absolute;
-        top: 87.8%;
-        left: 50%;
-        translate: -50% -50%;
-        font-size: clamp(16px, 2.2cqh, 24px);
-        padding: 0 2em;
-        height: 3.35em;
-        min-height: 0;
-        box-shadow:
-          inset 0 0 0 3px #a90c23,
-          inset 0 0 0 4px #ffcf8780,
-          0 5px 14px #1015435e,
-          0 0 25px #ffdb9c91;
       }
       .primary svg {
         color: #ffdf9a;
       }
       @media (hover: hover) {
-        .primary:hover {
-          transform: translateY(-3px);
-          filter: brightness(1.12);
-        }
         #globe:hover {
           filter: brightness(1.06);
         }
-      }
-      .primary:active {
-        transform: scale(0.97);
       }
       #snow,
       #effects {
@@ -410,7 +383,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         position: absolute;
         text-shadow: 0 0 8px #ffce72;
       }
-      .reading #home > :not(#village) {
+      #home[inert] > :not(#village) {
         visibility: hidden;
       }
       #overlay {
@@ -470,14 +443,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             #fffefd88 50%,
             #fffefd00 53%
           ),
-          radial-gradient(ellipse at 54% 39%, #fffef6, #fff5dc 75%, #ffebbf);
+          radial-gradient(ellipse at 54% 39%, #fff, #fffaf0 70%, #ffe8ce);
         border-radius: 7px;
         box-shadow:
           0 19px 48px #0006,
-          inset 0 0 0 6px #fffaea,
-          inset 0 0 0 7px #bd8b43,
-          inset 0 0 0 10px #fffaea,
-          inset 0 0 0 11px #cca45d70;
+          inset 0 0 0 6px #fff3e1,
+          inset 0 0 0 7px #df9d39,
+          inset 0 0 0 10px #fffdf9,
+          inset 0 0 0 11px #f1b64a94;
         animation: unfold 0.8s cubic-bezier(0.2, 0.78, 0.24, 1.07) both;
       }
       .sprig {
@@ -498,7 +471,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         width: 16%;
         aspect-ratio: 4/5;
         transform: rotate(9deg);
-        background: #082a49 var(--bears) center / 98% auto no-repeat;
+        background: #2269a3 var(--bears) center / 98% auto no-repeat;
         border: 4px solid #fffaf0;
         outline: 3px dotted #fffaf0;
         box-shadow: inset 0 0 0 1px #e6b053;
@@ -538,7 +511,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         font:
           400 clamp(37px, 7vw, 48px)/1.28 Vibes,
           cursive;
-        color: #9e1727;
+        color: #c21a40;
         margin: 16px 0 8px;
       }
       #salutation {
@@ -559,32 +532,35 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         white-space: normal;
         color: #94202b;
       }
-      .stationery .invitation {
-        font-weight: bold;
+      #whisper {
+        text-align: left;
+        font: clamp(16px, 4.4cqw, 19px)/1.5 Georgia, serif;
         color: #941630;
       }
-      #whisper {
-        display: inline-flex;
+      #whisper summary {
+        display: flex;
         align-items: center;
-        gap: 9px;
-        text-align: left;
-        min-height: 40px;
-        text-decoration: underline dotted #bb7b63;
-        text-underline-offset: 5px;
+        gap: 0.5em;
+        min-height: 44px;
+        cursor: pointer;
+        font-weight: bold;
+        list-style: none;
+      }
+      #whisper summary::-webkit-details-marker {
+        display: none;
       }
       #whisper svg {
-        width: 21px;
-        flex-shrink: 0;
+        width: 1em;
         transition: transform 0.25s;
       }
-      #whisper[aria-expanded="true"] svg {
+      #whisper[open] svg {
         transform: rotate(180deg);
       }
-      .stationery #afterthought {
+      #whisper[open] p {
+        padding-left: 0.8em;
+        border-left: 2px solid #d9ab5d;
         font-style: italic;
         color: #73311e;
-        border-left: 2px solid #d9ab5d;
-        padding-left: 0.85em;
         animation: ink 0.55s both;
       }
       .sign {
@@ -618,7 +594,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         aspect-ratio: 1.65;
         top: 45%;
         left: 0;
-        background: linear-gradient(160deg, #820a22, #490715);
+        background: linear-gradient(160deg, #d71e45, #910c2a);
         border-radius: 8px;
         perspective: 850px;
         box-shadow: 0 14px 38px #10000887;
@@ -634,11 +610,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         border-radius: inherit;
       }
       .mailer:before {
-        background: linear-gradient(110deg, #cd1c39, #93051d);
+        background: linear-gradient(110deg, #ff4856, #c30c34);
         clip-path: polygon(0 0, 50% 59%, 100% 0, 100% 100%, 0 100%);
       }
       .mailer:after {
-        background: linear-gradient(#a50721, #dc2e3d);
+        background: linear-gradient(#ce1135, #ff5157);
         clip-path: polygon(0 100%, 50% 39%, 100% 100%);
       }
       .flap {
@@ -684,28 +660,32 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .delivered .stationery {
         animation: slideLetter 1.55s both;
       }
-      .delivered .stationery p,
+      .delivered .stationery > p,
+      .delivered #whisper,
       .delivered .sign,
       .delivered #next {
         animation: ink 0.56s both;
       }
-      .delivered .stationery p:nth-of-type(1) {
+      .delivered .stationery > p:nth-of-type(1) {
         animation-delay: 1.15s;
       }
-      .delivered .stationery p:nth-of-type(2) {
+      .delivered .stationery > p:nth-of-type(2) {
         animation-delay: 1.29s;
       }
-      .delivered .stationery p:nth-of-type(3) {
+      .delivered .stationery > p:nth-of-type(3) {
         animation-delay: 1.43s;
       }
-      .delivered .stationery p:nth-of-type(4) {
+      .delivered .stationery > p:nth-of-type(4) {
         animation-delay: 1.57s;
       }
-      .delivered .sign {
+      .delivered #whisper {
         animation-delay: 1.71s;
       }
-      .delivered #next {
+      .delivered .sign {
         animation-delay: 1.84s;
+      }
+      .delivered #next {
+        animation-delay: 1.97s;
       }
       @keyframes ink {
         from {
@@ -924,49 +904,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           height: 38px;
           padding: 0 14px;
         }
-        header {
-          top: 12%;
-        }
         .to {
-          font-size: clamp(10px, 2.75vw, 16px);
-          letter-spacing: 0.23em;
           gap: 1em;
-        }
-        .to span {
-          width: 3.4em;
-        }
-        h1 {
-          font-size: min(12.1cqh, 19.6vw);
-          line-height: 0.93;
-          margin-top: 3.6cqh;
-        }
-        h1 span {
-          display: block;
-          margin-top: 0.09em;
-        }
-        #globe {
-          width: min(44cqh, 84vw);
-          bottom: 18.8%;
-        }
-        #open {
-          font-size: clamp(16px, 2.1cqh, 20px);
-          top: 87.7%;
-        }
-      }
-      @media (max-aspect-ratio: 1/2) {
-        header {
-          top: 14%;
-        }
-        #globe {
-          width: min(44cqh, 84vw);
         }
       }
       @media (max-height: 550px) and (orientation: landscape) {
-        #open {
-          font-size: 14px;
-          height: 2.9em;
-          top: 89%;
-        }
         #music {
           font-size: 12px;
           height: 34px;
@@ -1041,13 +983,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         position: absolute;
         overflow: hidden;
       }
-      #village {
-        position: absolute;
-        inset: -1.4%;
-        background:
-          linear-gradient(transparent 80%, #01194466),
-          var(--village) center / 100% 100% no-repeat;
-      }
       #magic,
       #sky {
         position: absolute;
@@ -1061,60 +996,27 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       #globe .shine {
         position: absolute;
-        inset: 2% 8% 16%;
+        inset: 0.7% 8.2% 14.6% 7%;
         border-radius: 50%;
         pointer-events: none;
-        background: radial-gradient(
-          ellipse 16% 8% at var(--shine, 30%) 12%,
-          #fffad9aa,
-          transparent
-        );
-        mix-blend-mode: screen;
+        mask-image: linear-gradient(black 79%, transparent 90%);
+        box-shadow:
+          inset 0 0 0 2px #fffaf4bd,
+          inset 0 0 14px 4px #9cdfff,
+          inset -6px -6px 28px 9px #103563b0;
+        background:
+          radial-gradient(ellipse 11% 6% at var(--shine, 30%) 14%, white, transparent),
+          radial-gradient(circle at 50% 50%, transparent 57%, #b6eeff99 69%);
       }
-      #hint {
+      .shine:before {
+        content: "";
         position: absolute;
-        left: 0;
-        width: 100%;
-        top: 81.8%;
-        translate: 0 -50%;
-        margin: 0;
-        font:
-          italic clamp(14px, min(2.2cqh, 4vw), 21px)/1.3 Georgia,
-          serif;
-        color: #fff8de;
-        text-shadow:
-          0 1px 4px #001134,
-          0 0 9px #051443,
-          0 0 16px #021633;
-      }
-      #open {
-        top: 90.5%;
-      }
-      #globe {
-        bottom: 21%;
-        width: min(55cqh, 61vw);
-      }
-      @media (max-aspect-ratio: 1/1) {
-        #globe {
-          width: min(41cqh, 85vw);
-        }
-        header {
-          top: max(10%, 65px);
-        }
-        h1 {
-          margin-top: 2.4cqh;
-        }
-        #open {
-          top: min(90%, calc(100% - 34px - env(safe-area-inset-bottom)));
-        }
-      }
-      @media (max-height: 600px) {
-        #open {
-          top: 89%;
-        }
-        #globe {
-          bottom: 19%;
-        }
+        inset: 4%;
+        border-radius: 50%;
+        border-top: 3px solid #c4f0ffdb;
+        border-right: 6px solid #c4f0ff5c;
+        transform: rotate(calc(var(--shine-angle, 0deg) - 20deg));
+        filter: blur(1px);
       }
       #decor {
         --side: clamp(16%, 50% - 49cqh, 22%);
@@ -1171,26 +1073,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .charm.star svg {
         filter: drop-shadow(0 0 8px #ffae3a99);
       }
-      .charm:nth-child(1) {
-        left: calc(var(--side) - 7%);
-        --length: 23%;
-        animation-delay: -2s;
-      }
-      .charm:nth-child(2) {
-        left: var(--side);
-        --length: 32%;
-        animation-duration: 5s;
-      }
-      .charm:nth-child(3) {
-        left: calc(100% - var(--side));
-        --length: 29%;
-        animation-delay: -4s;
-      }
-      .charm:nth-child(4) {
-        left: calc(107% - var(--side));
-        --length: 21%;
-        animation-duration: 4s;
-      }
       @keyframes sway {
         from {
           transform: rotate(-3deg);
@@ -1200,28 +1082,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
       }
       @media (max-aspect-ratio: 1/1) {
-        .charm {
-          width: min(13.5vw, 7.8cqh);
-        }
-        .charm.star {
-          width: min(7.5vw, 5cqh);
-        }
-        .charm:nth-child(1) {
-          left: 16%;
-          --length: 21%;
-        }
-        .charm:nth-child(2) {
-          left: 8.5%;
-          --length: 33%;
-        }
-        .charm:nth-child(3) {
-          left: 91.5%;
-          --length: 32%;
-        }
-        .charm:nth-child(4) {
-          left: 84%;
-          --length: 20%;
-        }
         .charm {
           animation-name: swaySmall;
         }
@@ -1237,20 +1097,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       @media (max-height: 600px) and (orientation: landscape) {
         #hint {
           display: none;
-        }
-      }
-      @media (max-height: 600px) and (orientation: portrait) {
-        #globe {
-          bottom: 22%;
-          width: min(40cqh, 84vw);
-        }
-        #hint {
-          top: 80%;
-          font-size: 13px;
-        }
-        #open {
-          top: 90%;
-          height: 3em;
         }
       }
       /* Hộp quà gồm bốn mặt đứng và nắp rời, đơn vị em là cạnh hộp. */
@@ -1602,7 +1448,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       #wishes {
         background:
-          linear-gradient(#02091ebd, #031436ae 53%, #0210293d 76%, #02102aef),
+          radial-gradient(ellipse at 50% 42%, #23547878, transparent 54%),
+          linear-gradient(#031538d9, #03204c99 53%, #0b295880 76%, #020e29fa),
           var(--village) center bottom / cover;
       }
       #wishes.tree .wishText {
@@ -1641,8 +1488,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       .present span {
         display: inline-block;
+        position: relative;
+        margin-top: .36em;
+        width: 100%;
+        white-space: nowrap;
+        color: #fff0c9;
+        background: linear-gradient(90deg, transparent, #061a3cb8 22% 78%, transparent);
+        border-block: 1px solid transparent;
+        border-image: linear-gradient(90deg, transparent, #ffc76699, transparent) 1;
         font:
-          600 clamp(14px, 2.1dvh, 19px)/1.65 Georgia,
+          600 clamp(13px, min(4.25vw, 2.1dvh), 19px)/1.65 Georgia,
           serif;
         text-shadow:
           0 1px 4px #00132d,
@@ -1655,8 +1510,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         color: #ffdc94;
       }
       .present.opened span:before {
-        content: "✓ ";
+        content: "✓";
+        position: absolute;
+        left: 50%;
+        top: -.85em;
+        translate: -50%;
+        background: #12443e;
+        border: 1px solid #ffe6a6;
+        border-radius: 50%;
+        width: 1.25em;
         font: 600 0.85em Arial;
+        line-height: 1.25;
       }
       .present:not(.visited):after {
         content: "✦";
@@ -1676,12 +1540,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       .present:is(:hover, :focus-visible) svg {
         transform: translateY(-6%) rotate(-4deg) scale(1.06);
+        filter: drop-shadow(0 0 12px #ffbb5687);
+      }
+      .present:focus-visible {
+        outline: none;
+      }
+      .present:focus-visible span {
+        outline: 2px solid #ffda85;
+        outline-offset: 3px;
+        border-radius: 2em;
       }
       .tree #gesture {
         margin: clamp(9px, 1.8vh, 20px) auto 0;
         font:
-          normal clamp(13px, 1.9dvh, 16px)/1.45 Arial,
-          sans-serif;
+          italic clamp(14px, 2dvh, 18px)/1.45 Georgia,
+          serif;
         color: #ffe4ac;
       }
       #star {
@@ -1944,7 +1817,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
       }
       #overlay:has(#paper:not([hidden])) {
-        background: radial-gradient(ellipse at 50% 40%, #05284455, #010c21ae);
+        background: radial-gradient(ellipse at 50% 40%, #1687ab3b, #05235299);
         backdrop-filter: blur(2px);
       }
       /* Thiệp mời và phiếu đặc quyền */
@@ -1953,7 +1826,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         padding: 6px 6px 21px;
         border-radius: 20px;
         position: relative;
-        background: radial-gradient(ellipse at center, #fffef7, #ffefcb);
+        background: radial-gradient(ellipse at center, white, #fff4da);
         box-shadow:
           0 18px 55px #0008,
           inset 0 0 0 2px #fff5cc,
@@ -1967,7 +1840,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         overflow: hidden;
         padding: clamp(17px, 5.4cqw, 27px) 0 18px;
         border-bottom: 3px double #cd9644;
-        background: radial-gradient(ellipse at center, #19634f, #04342e 88%);
+        background: radial-gradient(ellipse at center, #108465, #005348 88%);
       }
       .festiveHead:before {
         content: "";
@@ -2163,7 +2036,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         margin-right: 0.55em;
       }
       #coupons .festiveHead {
-        background: radial-gradient(ellipse at center, #a82137, #60071c 90%);
+        background: radial-gradient(ellipse at center, #cb2248, #960d31 90%);
         padding-bottom: 10px;
       }
       #coupons .festiveHead .kicker {
@@ -2323,7 +2196,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       #wishes .flight {
         top: var(--treetop, 30%);
         left: 8%;
-        width: min(25vw, 35dvh, 360px);
+        width: min(19vw, 28dvh, 300px);
       }
       #wishes:not(.tree) .flight {
         display: none;
@@ -2393,56 +2266,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
       }
       @media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 4/3) {
-        #home .flight {
-          width: 21vw;
-          left: 2.5%;
-          top: 46%;
-        }
         #wishes .flight {
           width: 21vw;
           left: 4%;
         }
       }
       @media (max-aspect-ratio: 1/1) {
-        #home .flight {
-          top: auto;
-          bottom: 60.6%;
-          left: 21%;
-          width: min(37vw, 17.8cqh);
-        }
         #wishes .flight {
           width: min(28vw, 19dvh);
           left: 4%;
-        }
-        #home h1 {
-          font-size: min(8.9cqh, 18.5vw);
-        }
-        #home header {
-          top: max(8.9%, 60px);
-        }
-        #home .charm:nth-child(2) {
-          --length: 28%;
-        }
-        #home .charm:nth-child(3) {
-          --length: 29%;
-        }
-      }
-      @media (max-aspect-ratio: 1/1) and (min-aspect-ratio: 3/4) {
-        #home .flight {
-          left: 17%;
-          bottom: 55%;
-          width: 24vw;
-        }
-      }
-      @media (max-height: 650px) and (orientation: portrait) {
-        #home .flight {
-          width: 16cqh;
-          bottom: 60%;
-          left: 20%;
-        }
-        #home h1 {
-          font-size: 8.7cqh;
-          margin-top: 1.8cqh;
         }
       }
       #globe {
@@ -2466,21 +2298,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       #globe.rendered .shine {
         display: none;
-      }
-      #globe:not(.rendered) .shine {
-        inset: 1.4% 8.2% 14.6% 7%;
-        border-radius: 50%;
-        box-shadow:
-          inset 0 0 8px #f5fbff9c,
-          inset 6px 3px 14px #b2d9ff54,
-          inset -4px -3px 14px #ffdf9844;
-        background:
-          radial-gradient(
-            ellipse 18% 10% at var(--shine, 30%) 14%,
-            #fff8dfaf,
-            transparent
-          ),
-          radial-gradient(circle at 50% 50%, transparent 56%, #c2e4ff54 70%);
       }
 
       /* Thư gửi từ Bắc Cực */
@@ -2619,9 +2436,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       #postcardLink svg {
         color: #ffdb8e;
       }
-      #postcardLink:hover {
-        filter: brightness(1.16);
-      }
       #postcardDialog {
         width: min(92vw, 480px, calc(70dvh - 32px));
         max-width: 94vw;
@@ -2718,6 +2532,453 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           top: 52%;
           padding: 18px 24px;
         }
+      }
+      /* Ánh vàng lướt qua các nút chính */
+      #calendar,
+      #postcardLink {
+        position: relative;
+      }
+      :is(.primary, #calendar, #postcardLink):not(:disabled)::after {
+        content: "";
+        position: absolute;
+        inset: 2px;
+        pointer-events: none;
+        border-radius: inherit;
+        background: linear-gradient(
+          110deg,
+          transparent 39%,
+          #fff4bd50 49%,
+          #fff9dc24 53%,
+          transparent 61%
+        ) 100% 0 / 300% 100% no-repeat;
+        animation: goldSweep 5s ease-in-out infinite;
+      }
+      @keyframes goldSweep {
+        0%, 12% { background-position: 100% 0; }
+        40%, 100% { background-position: 0 0; }
+      }
+      #open svg {
+        transform-origin: 50% 85%;
+        animation: giftWiggle 4s ease-in-out infinite;
+      }
+      @keyframes giftWiggle {
+        0%, 62%, 86%, 100% { transform: none; }
+        68% { transform: rotate(-12deg) scale(1.12); }
+        74% { transform: rotate(10deg) scale(1.12); }
+        80% { transform: rotate(-5deg); }
+      }
+      .primary:enabled span {
+        animation: heartbeat 2.4s ease-in-out infinite;
+      }
+      @keyframes heartbeat {
+        0%, 16%, 34%, 100% { scale: 1; }
+        9%, 24% { scale: 1.24; }
+      }
+
+      /* Phản hồi khi trỏ, chạm hoặc dùng bàn phím */
+      :is(.primary, #calendar, #postcardLink, #exit, #close, #dismiss,
+          #numbers button, .links button, #another, .present, #star) {
+        transition:
+          scale 260ms cubic-bezier(.2, 1.6, .4, 1),
+          filter 180ms,
+          background-color 180ms,
+          box-shadow 180ms;
+      }
+      #numbers button[aria-pressed="true"] {
+        box-shadow: 0 0 0 2px #fff3c7, 0 0 0 4px #cf984a;
+      }
+      :is(.primary, #calendar, #postcardLink):focus-visible {
+        filter: brightness(1.12) drop-shadow(0 0 8px #ffc76599);
+      }
+      @media (hover: hover) {
+        :is(.primary, #calendar, #postcardLink):not(:disabled):hover {
+          scale: 1.035;
+          filter: brightness(1.12) drop-shadow(0 0 8px #ffc76599);
+        }
+        :is(#exit, #close, #dismiss, #numbers button, .links button,
+            #another):hover {
+          scale: 1.08;
+          filter: drop-shadow(0 0 5px #ffd88399);
+        }
+      }
+      :is(.primary, #calendar, #postcardLink, #exit, #close, #dismiss,
+          #numbers button, .links button, #another, .present, #star):not(:disabled):active {
+        scale: 0.94;
+        transition-duration: 70ms;
+      }
+      /* Bìa thiệp */
+      #home {
+        --copy-x: 28%;
+        --glass-x: 71%;
+        --glass-size: min(48vw, 76cqh);
+        --glass-bottom: 12%;
+        --gold: #ffe2a1;
+      }
+      #village {
+        position: absolute;
+        inset: -1.4%;
+        filter: saturate(.88);
+        background:
+          radial-gradient(ellipse 37% 59% at var(--copy-x) 54%, #02132ef5 15%, #02132eb0 49%, transparent),
+          linear-gradient(180deg, #000c2773, #04173540 45%, #05173466 74%, #000e28f5),
+          var(--village) center / 100% 100% no-repeat;
+      }
+      #home header {
+        top: 49%;
+        left: var(--copy-x);
+        translate: -50% -50%;
+        width: 46%;
+        z-index: 1;
+      }
+      .to {
+        font: 600 clamp(10px, min(1.58cqh, 1.04vw), 18px) Arial, sans-serif;
+        letter-spacing: .29em;
+        color: var(--gold);
+      }
+      .to span {
+        width: min(4.6vw, 64px);
+      }
+      #home h1 {
+        margin: .24em auto 0;
+        font-size: min(11.9vw, 18cqh);
+        line-height: .91;
+        color: #fffbef;
+        text-shadow: 0 2px 1px #b183475c, 0 0 24px #ffdd8861;
+      }
+      h1 span {
+        display: block;
+        padding: .19em .12em .26em;
+        margin: -.16em -.12em -.26em;
+      }
+      h1 span, #wishTitle {
+        background: linear-gradient(174deg, #fff9d9 22%, #ffdd93 45%, #fff4cf 57%, #ffce74 73%);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        text-shadow: none;
+        filter: drop-shadow(0 2px 1px #6d380775) drop-shadow(0 0 13px #ffbd532e);
+      }
+      .flourish {
+        width: min(21vw, 32cqh);
+        height: auto;
+        display: block;
+        margin: 3.2cqh auto 1.8cqh;
+        stroke: var(--gold);
+        stroke-width: 1.3;
+        filter: drop-shadow(0 0 5px #ffb12a99);
+      }
+      #hint {
+        position: static;
+        translate: none;
+        width: 100%;
+        margin: 0;
+        font: italic clamp(14px, min(1.45vw, 2.42cqh), 25px)/1.45 Georgia, serif;
+        text-shadow: 0 2px 6px #03132c;
+        text-wrap: balance;
+      }
+      #open {
+        position: relative;
+        top: auto;
+        left: auto;
+        translate: none;
+        margin-top: 3.8cqh;
+        height: 3.5em;
+        pointer-events: auto;
+        font-size: clamp(15px, min(1.36vw, 2.28cqh), 22px);
+        font-weight: 600;
+        padding: 0 1.8em;
+        border: 1.5px solid #ffe7a8;
+        background: linear-gradient(177deg,#ed4b4c 0%, #c31837 45%,#9e0827 100%);
+        box-shadow:
+          inset 0 2px 3px #ffffb86b,
+          inset 0 0 0 4px #990b24,
+          inset 0 0 0 5px #ffdb829e,
+          0 4px 0 #64102b,
+          0 8px 22px #030a23a6,
+          0 0 32px #ffac4552;
+      }
+      #open .arrow {
+        width: 1.1em;
+        height: 1em;
+        margin-left: .35em;
+        animation: none;
+        transition: translate .25s;
+      }
+      #open:is(:hover,:focus-visible) .arrow {
+        translate: .22em 0;
+      }
+      #globe {
+        left: var(--glass-x);
+        width: var(--glass-size);
+        bottom: var(--glass-bottom);
+      }
+      #globe:before {
+        background: radial-gradient(circle at 50% 45%, #ffc56c66 30%, #ffdb8421 51%, transparent 63%);
+      }
+      #home .flight {
+        width: min(12vw, 19cqh);
+        left: 43%;
+        top: 11%;
+      }
+      #home .charm:nth-child(1) { left: 10%; --length: 12%; }
+      #home .charm:nth-child(2) { left: 5%; --length: 22%; }
+      #home .charm:nth-child(3) { left: 95%; --length: 19%; }
+      #home .charm:nth-child(4) { left: 90%; --length: 9%; }
+      .charm { width: min(4.7vw, 7cqh); }
+      .charm.star { width: min(2.6vw, 4.2cqh); }
+      .inscription {
+        position: absolute;
+        width: 100%;
+        bottom: max(4%, env(safe-area-inset-bottom));
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1.1em;
+        margin: 0;
+        color: #ffebbd;
+        font: 500 clamp(11px, 1.55cqh, 17px) Georgia, serif;
+        text-transform: uppercase;
+        letter-spacing: .24em;
+        text-shadow: 0 2px 5px #05112d;
+        pointer-events: none;
+      }
+      .inscription::before, .inscription::after {
+        content: "";
+        height: 1px;
+        width: min(15vw, 200px);
+        background: linear-gradient(to right, transparent, #f5cc7cba);
+      }
+      .inscription::after { transform: scaleX(-1); }
+      .inscription svg {
+        fill: #ffd881;
+        stroke: none;
+        filter: drop-shadow(0 0 6px #ffa141ad);
+        animation: heartbeat 2.4s ease-in-out infinite;
+      }
+      @media (max-aspect-ratio: 1/1) {
+        #home {
+          --copy-x: 50%;
+          --glass-x: 50%;
+          --glass-size: min(99vw, 45cqh);
+          --glass-bottom: calc(46% - var(--glass-size) / 2);
+        }
+        #home header {
+          top: 0;
+          translate: -50% 0;
+          height: 100%;
+          width: 100%;
+          padding-top: max(6.6cqh, env(safe-area-inset-top));
+        }
+        .to { font-size: clamp(10px, 2.65vw, 14px); }
+        .to span { width: 8vw; }
+        #home h1 {
+          font-size: min(22vw, 9.9cqh);
+          line-height: .89;
+          margin-top: .23em;
+        }
+        .flourish { width: min(42vw, 20cqh); margin-top: .8cqh; }
+        #hint, #open {
+          position: absolute;
+          left: 50%;
+          translate: -50% -50%;
+          margin: 0;
+        }
+        #hint { top: 79.8%; font-size: clamp(13px, 4.05vw, 20px); }
+        #open { top: 87.5%; height: 3.4em; font-size: clamp(15px, 2cqh, 21px); }
+        .inscription {
+          font-size: clamp(10px, 2.65vw, 14px);
+          gap: .85em;
+          letter-spacing: .18em;
+          bottom: max(2.4%, env(safe-area-inset-bottom));
+        }
+        #home .flight { left: 4%; width: min(23vw, 14cqh); top: 31%; bottom: auto; }
+        #home .charm:nth-child(1) { left: 13%; --length: 10%; }
+        #home .charm:nth-child(2) { left: 6.5%; --length: 18%; }
+        #home .charm:nth-child(3) { left: 93.5%; --length: 17%; }
+        #home .charm:nth-child(4) { left: 87%; --length: 9%; }
+        .charm { width: min(10vw, 5cqh); }
+        .charm.star { width: min(6vw, 3.2cqh); }
+      }
+      @media (max-height: 680px) and (orientation: portrait) {
+        #home h1 { font-size: 9.6cqh; }
+        #open { top: 89%; }
+        .inscription { display: none; }
+      }
+      @media (max-height: 600px) and (orientation: landscape) {
+        .inscription { font-size: 10px; }
+        #open { font-size: 14px; height: 3em; }
+      }
+      /* Khoảng trống cho tai thỏ và thanh điều hướng. */
+      @media (pointer: coarse), (max-width: 600px) {
+        html { -webkit-text-size-adjust: 100%; }
+        #overlay {
+          padding-top: max(68px, calc(env(safe-area-inset-top) + 60px));
+          padding-bottom: max(10px, calc(env(safe-area-inset-bottom) + 6px));
+          overscroll-behavior: contain;
+        }
+        #close, #exit {
+          top: max(12px, calc(env(safe-area-inset-top) + 6px));
+          left: max(14px, calc(env(safe-area-inset-left) + 10px));
+          width: 44px;
+          height: 44px;
+        }
+        #dismiss { width: 44px; height: 44px; }
+        .links button, #another, #next, #wishNext, #open {
+          min-height: 44px;
+        }
+        #numbers { gap: clamp(5px, 1.8cqw, 10px); }
+        #numbers button { width: 44px; height: 44px; }
+        #couponActions { gap: 2px 10px; }
+        #ticketActions { flex-wrap: wrap; }
+        #postcardDialog {
+          max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);
+          margin-block: auto;
+          inset-block: env(safe-area-inset-top) env(safe-area-inset-bottom);
+        }
+        #postcardDialog .links { flex-direction: row; }
+        #home .flight { min-height: 44px; }
+        #home .flight svg:first-child { position: absolute; inset: 0; }
+        #home[inert] *, #home[inert] *::after { animation-play-state: paused; }
+        #wishes.tree .present svg { transition-duration: .2s; }
+      }
+      @media (orientation: portrait) and (max-width: 600px) {
+        #home {
+          --glass-size: min(99vw, 44cqh);
+        }
+        #home header {
+          padding-top: max(6.6cqh, calc(env(safe-area-inset-top) + 5px));
+        }
+        #home h1 {
+          font-size: min(22vw, 9.8cqh, calc(12.5cqh - env(safe-area-inset-top) / 2));
+        }
+        #open {
+          width: min(86vw, 345px);
+          padding-inline: .9em;
+          top: min(87.5%, calc(100% - env(safe-area-inset-bottom) - 63px));
+        }
+        #hint { font-size: clamp(13px, 4.05vw, 18px); }
+        .inscription { bottom: max(2.4%, calc(env(safe-area-inset-bottom) + 4px)); }
+        .wishText, #wishes.tree .wishText {
+          top: max(9%, calc(env(safe-area-inset-top) + 59px));
+        }
+        #wishes .wishActions {
+          bottom: max(3.7%, calc(env(safe-area-inset-bottom) + 10px));
+        }
+        #wishes .wishText p { font-size: clamp(14px, 4.5vw, 18px); }
+        #gesture { padding-inline: 12px; text-wrap: balance; }
+      }
+      @media (orientation: portrait) and (max-height: 680px) {
+        #open { top: min(89%, calc(100% - env(safe-area-inset-bottom) - 42px)); }
+        #home h1 { font-size: min(21vw, 9.4cqh, calc(12.4cqh - env(safe-area-inset-top) / 2)); }
+      }
+      @media (max-width: 360px) {
+        #another, #saveCoupon, #save, #calendar { font-size: 14px; padding-inline: 10px; }
+        #couponBody { padding-inline: 4%; }
+        #ticketActions { gap: 6px; }
+        #numbers button { height: auto; }
+        #open { gap: .5em; }
+        #next { white-space: normal; }
+      }
+      /* Khi xoay ngang, dành hai bên cho nút quay lại và vùng khuyết màn hình. */
+      @media (orientation: landscape) and (max-height: 550px) {
+        #home { --copy-x: 29%; }
+        #home .to { gap: .8em; letter-spacing: .2em; }
+        #home .flight { left: 45%; }
+        #home .inscription { bottom: max(3%, env(safe-area-inset-bottom)); }
+        #overlay {
+          --gutter: max(70px, calc(max(env(safe-area-inset-left), env(safe-area-inset-right)) + 66px));
+          padding: 12px var(--gutter) max(8px, env(safe-area-inset-bottom));
+        }
+        #paper:not(.ticket-view) { width: min(100%, 690px); }
+        #paper.ticket-view { width: min(100%, 545px); }
+        #wishes .wishActions, #wishes.tree .wishActions {
+          bottom: max(8px, calc(env(safe-area-inset-bottom) + 4px));
+        }
+        #wishes .flight { left: max(8%, calc(env(safe-area-inset-left) + 8px)); }
+        #letter .stationery { padding: 14px 6% 12px; }
+        #letter .stamp { width: 38px; }
+        #letter .sprig { width: 78px; }
+        #letter .stationery p { font-size: 15px; line-height: 1.35; margin-bottom: 6px; }
+        #letter .sign { margin: 0; font-size: 25px; }
+        #letter #next { margin-top: 8px; }
+        #paper:has(.keepsake:not([hidden])) { max-width: 690px; }
+        #dates .keepsake, #coupons .keepsake {
+          display: grid;
+          align-items: center;
+          padding: 8px;
+          gap: 5px 12px;
+        }
+        #dateForm {
+          grid-template-columns: 36% 1fr;
+          grid-template-rows: 1fr auto auto;
+        }
+        #dateForm .festiveHead { align-self: stretch; display: grid; place-content: center; }
+        #dateForm fieldset { grid-column: 2; grid-row: 1 / 4; padding: 0 4px 6px 0; }
+        #dateForm legend { font-size: 14px; padding: 6px 0; }
+        #options { gap: 5px; }
+        #options label { min-height: 58px; padding-block: 3px; grid-template-columns: 16% 1fr 8%; }
+        #options small { font-size: 12px; margin-top: 2px; }
+        #options strong { font-size: 15px; }
+        #options svg { max-height: 48px; }
+        .pick { width: 20px; }
+        #dateForm #lockHint { margin: 4px; font-size: 13px; }
+        #confirmDate { padding: 0 7px; font-size: 14px; margin-bottom: 4px; }
+        .festiveHead { border-radius: 12px; }
+        .festiveHead .kicker { font-size: 9px; }
+        .festiveHead .bough { width: 18%; }
+        .festiveHead h2 { font-size: clamp(23px, 4.3cqw, 30px); }
+        .festiveHead time { font-size: 12px; }
+        #coupons .festiveHead { padding: 7px 0; }
+        #coupons .festiveHead h2 { margin-top: 1px; }
+        #couponBody {
+          display: grid;
+          grid-template-columns: 1fr min(46%, 280px);
+          align-items: center;
+          padding: 4px 8px;
+          gap: 5px 14px;
+        }
+        #scratch { grid-row: 1 / 4; margin: auto; max-width: 298px; }
+        #tip { font-size: 14px; margin: 0; }
+        #numbers { gap: 6px; }
+        #numbers button { height: auto; }
+        #couponActions { gap: 8px; }
+        #saveCoupon, #another { font-size: 14px; padding-inline: 7px; }
+        #paper .links { margin: 0; }
+        #postcardDialog .links { flex-direction: column; }
+        #postcardDialog #postcard { height: min(86dvh, calc(100dvh - env(safe-area-inset-bottom) - 30px)); }
+      }
+      @media (orientation: landscape) and (max-width: 640px) {
+        #home .inscription { display: none; }
+        #open { padding: 0 1em; }
+        #dateForm { grid-template-columns: 35% 1fr; }
+        #dateForm .festiveHead time { letter-spacing: normal; gap: 3px; }
+        #dateForm .festiveHead .kicker { letter-spacing: .1em; }
+        #options label { grid-template-columns: 1fr 20px; }
+        #options svg { display: none; }
+        #confirmDate { font-size: 13px; white-space: normal; }
+        #couponBody { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 8px; padding: 4px; }
+        #numbers { gap: 5px; }
+        #couponActions { gap: 0; }
+        #numbers button { font-size: 14px; }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        #home header > :where(:not(#open)), .inscription {
+          animation: revealInk .9s ease-out backwards;
+        }
+        #home h1 { animation-delay: .12s; }
+        #home .flourish { animation-delay: .28s; }
+        #home #hint, .inscription { animation-delay: .4s; }
+        @keyframes revealInk {
+          from { opacity: 0; transform: translateY(10px); }
+        }
+        #home.entering :is(header, .flight, #decor, .inscription) {
+          opacity: .15;
+          transition: opacity .5s;
+        }
+        #overlay.arriving {
+          animation: fade .45s ease-in-out;
+        }
+        #overlay.arriving #wishes { animation: none; }
       }
       @media (prefers-reduced-motion: reduce) {
         *,
@@ -3478,6 +3739,27 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           ></span>
         </p>
         <h1>Merry <span>Christmas</span></h1>
+        <svg class="flourish" viewBox="0 0 300 32" aria-hidden="true">
+          <g id="vine">
+            <path d="M143 19C99-8 80 31 14 16c62 8 84-14 96-9 11 5-21 28-42 16"/>
+            <path d="M133 14c-22-14-37 16-48 9"/>
+            <path fill="currentColor" d="M8 11l1.4 4L15 16l-5.6 1L8 21l-1.4-4L1 16l5.6-1Z"/>
+          </g>
+          <use href="#vine" transform="translate(300) scale(-1 1)"/>
+          <path d="M150 26C116 5 148-3 150 13 154-3 182 5 150 26Z"/>
+        </svg>
+        <p id="hint">Anh giấu quà cho em trong quả cầu tuyết…</p>
+        <button class="primary" id="open">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 11v10h16V11M2 7h20v4H2zM12 7v14M12 7C3 8 4 2 7 2c2.2 0 3.8 2.6 5 5Zm0 0c9 1 8-5 5-5-2.2 0-3.8 2.6-5 5Z"
+            />
+          </svg>
+          Khám phá cùng anh
+          <svg class="arrow" viewBox="0 0 24 20" aria-hidden="true">
+            <path d="M1 10h21m-8-8 8 8-8 8"/>
+          </svg>
+        </button>
       </header>
       <button
         class="flight"
@@ -3519,18 +3801,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <span class="shine"></span><i></i><i></i><i></i><i></i>
       </button>
       <canvas id="magic" aria-hidden="true"></canvas>
-      <button class="primary" id="open">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            d="M4 11v10h16V11M2 7h20v4H2zM12 7v14M12 7C3 8 4 2 7 2c2.2 0 3.8 2.6 5 5Zm0 0c9 1 8-5 5-5-2.2 0-3.8 2.6-5 5Z"
-          />
+      <p class="inscription">
+        Thanh Lập
+        <svg viewBox="0 0 24 24" role="img" aria-label="yêu">
+          <use href="#signatureHeart" />
         </svg>
-        Khám phá cùng anh
-      </button>
-      <p id="hint">Anh giấu quà cho em trong quả cầu tuyết…</p>
+        Nguyễn Sa
+      </p>
     </main>
     <canvas id="snow" aria-hidden="true"></canvas>
-    <button id="music" aria-pressed="false">
+    <button id="music" aria-pressed="false" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M9 17V5l12-3v12M9 9l12-3" />
         <ellipse cx="6" cy="18" rx="3" ry="2.4" />
@@ -3680,34 +3960,32 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             </div>
             <h2 id="salutation">Em bé ơi,</h2>
             <p>
-              Anh thích nhất là sau một ngày dài, về đến nhà đã thấy em ở đó.
+              Anh từng nghĩ hạnh phúc phải là một điều gì đó thật lớn lao.
             </p>
             <p>
-              Thích cả những hôm hai đứa chúc nhau ngủ ngon rồi mà vẫn còn cả
-              đống chuyện để kể.
+              Cho đến khi gặp em, anh mới biết hạnh phúc đôi khi chỉ là một bữa
+              cơm nhà, một cái ôm thật lâu, hay cùng nhau đi dạo mà chẳng cần
+              biết sẽ đi đâu.
             </p>
             <p>
-              Anh mong đến khi tóc hai đứa bạc trắng, anh vẫn được nằm cạnh em,
-              khẽ quay sang thì thầm…
+              Anh chẳng mong cuộc đời mình lúc nào cũng bình yên.
             </p>
-            <p class="invitation">
-              <button
-                id="whisper"
-                aria-controls="afterthought"
-                aria-expanded="false"
-              >
-                “À, quên kể em nghe…”<svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
+            <p>
+              Chỉ mong sau này, dù cuộc sống có thế nào, người anh nắm tay vẫn
+              là em.
+            </p>
+            <details id="whisper">
+              <summary>
+                Còn một điều nữa…
+                <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="m5 9 7 7 7-7" />
                 </svg>
-              </button>
-            </p>
-            <p id="afterthought" hidden>
-              “Hôm nay anh lại phải lòng em rồi. Hình như hôm qua anh cũng nói
-              câu này.”
-            </p>
+              </summary>
+              <p>
+                “Nếu được chọn lại từ đầu, anh vẫn sẽ chọn gặp em, yêu em và
+                cùng em đi hết cuộc đời này.”
+              </p>
+            </details>
             <div class="sign">
               Chồng em, Thanh Lập <span aria-hidden="true">♥</span>
             </div>
@@ -3751,7 +4029,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               <svg aria-hidden="true" class="bough mirror">
                 <use href="#bough" />
               </svg>
-              <div class="kicker">Dành riêng cho Nguyễn Sa</div>
+              <div class="kicker">Dành riêng cho Em Bé</div>
               <h2 id="couponTitle">Đặc quyền của vợ</h2>
             </div>
             <div id="couponBody">
@@ -3877,12 +4155,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         ["G", 69, 2, 74, 2, 71, 2],
         ["C", 72, 4, 67, 2],
       ];
-      let audio, output, timer, nextBar, bar, preference;
+      let audio, output, timer, nextBar, bar;
+      let musicEnabled = true;
       const beat = 30 / 106;
       let volume = 0.65;
       function setVolume(value) {
         volume = value;
-        if (preference && output)
+        if (musicEnabled && output)
           output.gain.setTargetAtTime(value, audio.currentTime, 0.32);
       }
       function ring(key, time, level, length, piano = false) {
@@ -3931,48 +4210,63 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           bar = (bar + 1) % score.length;
         }
       }
-      function setMusic(on) {
-        preference = on;
-        clearInterval(timer);
-        if (output) {
-          const previous = output;
-          previous.gain.setTargetAtTime(0, audio.currentTime, 0.06);
-          setTimeout(() => previous.disconnect(), 500);
-        }
+      function syncMusic() {
+        const on = musicEnabled && audio?.state === "running";
         musicButton.setAttribute("aria-pressed", String(on));
         musicButton.querySelector("span").textContent = on
           ? "Tắt nhạc"
           : "Bật nhạc";
-        if (!on) return;
-        function unavailable() {
-          setMusic(false);
-          musicButton.querySelector("span").textContent = "Thử lại nhạc";
+        if (!on) {
+          clearInterval(timer);
+          timer = null;
+          return;
         }
-        try {
-          audio ??= new (window.AudioContext || window.webkitAudioContext)();
-          audio.resume().catch(unavailable);
-          output = audio.createGain();
-          output.gain.value = volume;
-          output.connect(audio.destination);
+        if (timer) return;
+        if (nextBar === undefined) {
           nextBar = audio.currentTime + 0.05;
           ring(67, nextBar, 0.12, 1.9);
           nextBar += beat * 2;
           bar = 0;
-          playBar();
-          timer = setInterval(playBar, 180);
+        }
+        playBar();
+        timer = setInterval(playBar, 180);
+      }
+      function startMusic() {
+        if (!musicEnabled || timer) return;
+        try {
+          if (!audio || audio.state === "closed") {
+            audio = new (window.AudioContext || window.webkitAudioContext)();
+            output = audio.createGain();
+            output.gain.value = volume;
+            output.connect(audio.destination);
+            audio.onstatechange = syncMusic;
+            nextBar = undefined;
+          }
+          setVolume(volume);
+          if (audio.state !== "running") audio.resume().catch(syncMusic);
+          syncMusic();
         } catch {
-          unavailable();
+          musicButton.querySelector("span").textContent = "Thử lại nhạc";
         }
       }
-      musicButton.onclick = () => setMusic(!preference);
-      function startMusic() {
-        if (preference === undefined) setMusic(true);
+      musicButton.onclick = () => {
+        musicEnabled = musicButton.getAttribute("aria-pressed") !== "true";
+        if (musicEnabled) return startMusic();
+        output.gain.setTargetAtTime(0, audio.currentTime, 0.04);
+        syncMusic();
+      };
+      // Khi trình duyệt chặn tự phát, gọi resume ngay trong thao tác đầu tiên.
+      function unlockMusic(event) {
+        if (!musicButton.contains(event.target)) startMusic();
+      }
+      for (const type of ["pointerdown", "pointerup", "keydown", "click"]) {
+        document.addEventListener(type, unlockMusic, true);
       }
       document.addEventListener("visibilitychange", () => {
-        if (!audio || !preference) return;
-        if (document.hidden) audio.suspend();
-        else audio.resume();
+        if (!document.hidden) startMusic();
       });
+      window.addEventListener("pageshow", startMusic);
+      startMusic();
     </script>
     <script>
       // Phép chiếu phối cảnh cho vòng sao, cây thông và pháo hoa.
@@ -3982,12 +4276,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const scale = 3.6 / (3.6 - z);
         return { x: x * scale * size, y: y * scale * size, scale };
       }
-      function resizeCanvas(canvas, w, h) {
-        const dpr = Math.min(devicePixelRatio || 1, 2);
-        canvas.width = Math.round(w * dpr);
-        canvas.height = Math.round(h * dpr);
+      const touchScreen = matchMedia("(pointer: coarse)");
+      // Giữ nét chữ và quả cầu, giảm số điểm ảnh cho các lớp hạt trong suốt.
+      function resizeCanvas(canvas, w, h, touchLimit = 2) {
+        const dpr = Math.min(devicePixelRatio || 1, touchScreen.matches ? touchLimit : 2);
+        const pixelsX = Math.round(w * dpr);
+        const pixelsY = Math.round(h * dpr);
+        if (canvas.width !== pixelsX) canvas.width = pixelsX;
+        if (canvas.height !== pixelsY) canvas.height = pixelsY;
         const ctx = canvas.getContext("2d");
-        ctx.scale(dpr, dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
         return ctx;
       }
 
@@ -4065,56 +4364,97 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           `
     precision highp float;
     varying vec2 uv;
-    uniform sampler2D art;
+    uniform sampler2D art, village, couple, pine;
     uniform vec2 look;
     uniform float clock;
     float spot(vec2 p,vec2 center,vec2 radius){
       vec2 d=(p-center)/radius;
       return exp(-dot(d,d));
     }
+    mat2 rotate(float angle){
+      float c=cos(angle), s=sin(angle);
+      return mat2(c,s,-s,c);
+    }
+    // Giao điểm của tia khúc xạ với từng lớp cảnh trong quả cầu.
+    vec2 atDepth(vec3 origin,vec3 ray,float depth){
+      return origin.xy+ray.xy*((depth-origin.z)/ray.z);
+    }
     void main(){
-      vec2 p=(uv-vec2(.495,.432))/.423;
+      vec2 p=(uv-vec2(.494,.43))/.424;
       float r=length(p);
       vec4 base=texture2D(art,uv);
-      if(r<1. && uv.y<.765){
+      if(uv.y>.73){
+        // Đế gỗ hình trụ, viền kim loại bắt sáng khi nghiêng.
+        float shine=spot(uv,vec2(.43+look.x*.24,.9),vec2(.082,.14));
+        base.rgb+=vec3(1.,.68,.29)*shine*.22*base.a;
+      }
+      if(r<1. && uv.y<.766){
         float z=sqrt(max(0.,1.-dot(p,p)));
-        vec3 normal=vec3(p,z);
-        vec3 eye=normalize(vec3(look*.22,1.));
-        vec3 reflection=reflect(-eye,normal);
-        vec3 ray=refract(-eye,normal,1./1.49);
-        float fresnel=.04+.96*pow(1.-clamp(dot(normal,eye),0.,1.),4.);
-        float inside=(1.-smoothstep(.91,1.,r))*(1.-smoothstep(.70,.765,uv.y));
-        // Thị sai tăng dần từ đôi gấu tới hậu cảnh.
-        float foreground=spot(p,vec2(-.08,.07),vec2(.63,.6));
-        vec2 direction=ray.xy*.034+look*(.061-.064*foreground);
-        vec2 sampleAt=uv+direction*inside;
-        vec3 col=texture2D(art,sampleAt).rgb;
-        float rim=smoothstep(.68,.998,r);
-        col.r=mix(col.r,texture2D(art,sampleAt+.003*p).r,rim*.6);
-        col.b=mix(col.b,texture2D(art,sampleAt-.003*p).b,rim*.6);
-        vec2 g=p-.115*look*z;
-        float edge=(r-.961)*48.;
-        float halo=exp(-edge*edge);
-        float glint=pow(max(0.,dot(reflection,normalize(vec3(-.65,-.78,-.12)))),64.);
-        float ice=pow(max(0.,dot(reflection,normalize(vec3(.84,-.54,-.19)))),140.);
-        float windowLight=spot(vec2(g.x*.78+g.y*.625,g.y*.78-g.x*.625),vec2(-.803,-.04),vec2(.055,.24));
-        float curved=length(g*vec2(1.,1.03));
-        float strip=(curved-.878)*39.;
-        float arcLight=exp(-strip*strip)*(1.-smoothstep(.07,.44,abs(g.y+.31)))*step(0.,g.x);
-        float broad=spot(g,vec2(-.47,-.42),vec2(.43,.34));
-        vec3 tint=vec3(.55,.79,1.)*(fresnel*.46+halo*.33+rim*.07+ice*.74+arcLight*.58+broad*.13);
-        tint+=vec3(1.,.93,.75)*(glint*.88+windowLight*.45);
-        tint+=vec3(.76,.91,1.)*spot(g,vec2(.68,-.42),vec2(.057,.15))*.23;
-        tint+=vec3(1.,.78,.37)*spot(g,vec2(.02,.59),vec2(.70,.08))*.15;
-        // Phản chiếu dây đèn thành một cung cong trên mặt kính.
-        float arc=g.y+.82-.66*g.x*g.x;
-        float lamp=fract(g.x*9.+.2*sin(clock*.6))-.5;
-        float lights=exp(-lamp*lamp*37.-arc*arc*1900.)*(1.-smoothstep(.39,.63,abs(g.x)));
-        tint+=vec3(1.,.83,.55)*lights*.45;
-        base.rgb=col+(1.-col)*tint*(1.-smoothstep(.707,.756,uv.y));
-      }else if(uv.y>.75){
-        float stripe=spot(uv,vec2(.46+look.x*.20,.9),vec2(.10,.11));
-        base.rgb+=stripe*vec3(.13,.082,.03)*base.a;
+        vec3 n=vec3(p,z);
+        vec3 incident=vec3(0.,0.,-1.);
+        vec3 mirror=reflect(incident,n);
+        // Hai mặt đồng tâm của vỏ kính, phía trong là nước.
+        vec3 glassRay=refract(incident,n,1./1.5);
+        float b=-dot(n,glassRay);
+        vec3 origin=n+glassRay*(b-sqrt(b*b-1.+.967*.967));
+        vec3 ray=refract(glassRay,normalize(origin),1.5/1.333);
+        mat2 yaw=rotate(.28*look.x), pitch=rotate(.16*look.y);
+        origin.xz=yaw*origin.xz;
+        ray.xz=yaw*ray.xz;
+        origin.yz=pitch*origin.yz;
+        ray.yz=pitch*ray.yz;
+
+        vec2 farPoint=atDepth(origin,ray,-.48);
+        vec3 col=texture2D(village,vec2(.5,.52)+farPoint*vec2(.59,.85)).rgb;
+        col=col*vec3(.95,1.13,1.23)+vec3(.01,.055,.11);
+        vec2 treePoint=atDepth(origin,ray,-.17)-vec2(.30,-.037);
+        vec4 tree=texture2D(pine,.5+treePoint/1.22);
+        col=mix(col,tree.rgb,tree.a);
+        // Nền tuyết cong và bóng tiếp xúc dưới chân đôi gấu.
+        float floorY=p.y-.08*p.x*p.x;
+        vec2 snowUV=vec2(.494+p.x*.30,.672+max(0.,floorY-.38)*.19);
+        vec3 snow=texture2D(art,snowUV).rgb;
+        vec2 nearPoint=atDepth(origin,ray,.17);
+        vec2 bearUV=vec2(.494,.43)+(nearPoint-vec2(.015,.012))*.573;
+        snow*=1.16-.49*spot(bearUV,vec2(.47,.659),vec2(.248,.018));
+        col=mix(col,snow,smoothstep(.345,.44,floorY));
+        vec4 bears=texture2D(couple,bearUV);
+        float foot=abs(bearUV.x-.488);
+        float drift=smoothstep(.636,.676,bearUV.y+.43*foot*foot+.004*sin(bearUV.x*96.));
+        col=mix(col,bears.rgb,bears.a*(1.-drift));
+        col+=vec3(.17,.16,.14)*spot(bearUV,vec2(.48,.69),vec2(.26,.024));
+        col+=vec3(1.,.37,.09)*.38*spot(bearUV,vec2(.535,.21),vec2(.043));
+        col+=vec3(1.,.71,.17)*.55*spot(treePoint,vec2(0.,-.455),vec2(.065));
+
+        // Ánh làng tuyết phản chiếu trên mặt cong và dải sáng ở mép kính.
+        mirror.xz=rotate(-.38*look.x)*mirror.xz;
+        mirror.yz=rotate(-.22*look.y)*mirror.yz;
+        vec3 reflected=texture2D(village,vec2(.5,.52)+mirror.xy*vec2(.48,.46)).rgb;
+        float fresnel=.045+.955*pow(1.-z,5.);
+        float edge=smoothstep(.76,.995,r);
+        float rim=exp(-pow(abs(r-.969)*45.,2.));
+        col*=1.-.49*edge-.13*smoothstep(.47,.93,r);
+        col=mix(col,reflected,min(1.,fresnel+.28*edge));
+        vec2 g=p-.19*look*z;
+        float left=spot(rotate(-.78)*g,vec2(-.843,-.014),vec2(.058,.28));
+        float right=spot(rotate(.62)*g,vec2(.887,.02),vec2(.033,.225));
+        float arc=length(g*vec2(1.,1.045))-.924;
+        float strip=exp(-arc*arc*5400.)*smoothstep(.08,.62,-g.y);
+        float key=pow(max(0.,dot(mirror,normalize(vec3(-.67,-.71,-.24)))),95.);
+        float side=pow(max(0.,dot(mirror,normalize(vec3(.88,-.44,-.2)))),186.);
+        vec3 light=vec3(.46,.8,1.)*(.55*rim+.17*edge+strip*.53+right*.88+side);
+        light+=vec3(1.,.98,.91)*(key*.78+left*.72);
+        light+=vec3(1.,.86,.58)*exp(-pow(abs(r-.985)*106.,2.))*.63;
+        light+=vec3(.60,.85,1.)*.24*spot(g,vec2(-.39,-.53),vec2(.48,.32));
+        light+=vec3(1.,.76,.36)*.36*spot(g,vec2(.03,.68),vec2(.56,.047));
+        float band=g.y+.806-.68*g.x*g.x;
+        float lamp=fract(g.x*9.+.21*sin(clock*.6))-.5;
+        light+=vec3(1.,.84,.49)*exp(-lamp*lamp*31.-band*band*1500.)
+              *(1.-smoothstep(.36,.61,abs(g.x)))*.64;
+        col+=light*(1.-.65*col);
+        float blend=(1.-smoothstep(.986,1.,r))*(1.-smoothstep(.693,.76,uv.y));
+        base.rgb=mix(base.rgb,col,blend);
+        base.a=max(base.a,blend);
       }
       gl_FragColor=base;
     }`,
@@ -4132,18 +4472,37 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const attr = gl.getAttribLocation(program, "vertex");
         gl.enableVertexAttribArray(attr);
         gl.vertexAttribPointer(attr, 2, gl.FLOAT, false, 0, 0);
-        gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-        gl.texImage2D(
-          gl.TEXTURE_2D,
-          0,
-          gl.RGBA,
-          gl.RGBA,
-          gl.UNSIGNED_BYTE,
-          art,
-        );
+        function texture(name, unit, image) {
+          gl.activeTexture(gl.TEXTURE0 + unit);
+          gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+          gl.uniform1i(gl.getUniformLocation(program, name), unit);
+        }
+        texture("art", 0, art);
+        texture("village", 1, $("landscape"));
+        // Đường bao đôi gấu và trái tim theo tọa độ ảnh gốc 1254 × 1254.
+        texture("couple", 2, spriteCanvas(1024, 1024, (c) => {
+          c.scale(1024 / 1254, 1024 / 1254);
+          c.clip(new Path2D(`
+            M308 485 Q303 469 307 446 C208 398 260 287 363 295
+            Q429 242 515 255 C550 197 634 237 620 316
+            Q635 348 643 377 C667 329 713 339 731 370
+            Q773 325 793 394 C876 365 930 466 868 507
+            L849 513 Q843 554 802 588 L827 615 Q917 663 902 744
+            L872 811 Q837 837 750 829 L681 821 528 837
+            Q413 834 359 815 L310 802 308 781 241 760 187 711
+            Q233 653 264 607 L304 559 Q282 520 308 485 Z
+            M666 292 C657 279 629 245 653 234 Q668 229 675 244
+            C707 229 723 272 666 292 Z
+          `));
+          c.drawImage(art, 0, 0, 1254, 1254);
+        }));
+        texture("pine", 3, spriteCanvas(640, 640, (c) => {
+          paintFir(c, christmasTree, 320, 320, 270, 0.3, 0, 1, false);
+        }));
         if (gl.getError() !== gl.NO_ERROR) return null;
         const angle = gl.getUniformLocation(program, "look"),
           time = gl.getUniformLocation(program, "clock");
@@ -4197,15 +4556,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           button.classList.remove("rendered");
         });
         glass.addEventListener("webglcontextrestored", init);
-        if (art.complete && art.naturalWidth) init();
-        else art.addEventListener("load", init, { once: true });
+        Promise.all([art.decode(), $("landscape").decode()])
+          .then(init)
+          .catch((error) => console.warn("Không tải được cảnh trong quả cầu", error));
         function resize() {
           d = button.clientWidth;
-          c = resizeCanvas(flurry, d, d);
-          glass.width = glass.height = Math.min(
+          c = resizeCanvas(flurry, d, d, 1.5);
+          const resolution = Math.min(
             1100,
             Math.max(Math.round(d * 1.75), flurry.width),
           );
+          if (glass.width !== resolution) glass.width = glass.height = resolution;
           if (surface) surface(1, 0, 0);
         }
         button.addEventListener("pointerdown", (e) => {
@@ -4220,19 +4581,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             y = e.clientY - press.y;
           if (Math.hypot(x, y) < 9 && !swiped) return;
           swiped = true;
+          if (!reduce.matches) orbit.trace(e.clientX, e.clientY);
           aimX = Math.max(-1, Math.min(1, (x * 3) / d));
           aimY = Math.max(-1, Math.min(1, (y * 3) / d));
           vortex = 1;
         });
         button.addEventListener("lostpointercapture", () => {
           press = null;
-          aimX = aimY = mouseX = mouseY = 0;
+          mouseX = mouseY = 0;
         });
         function draw(t, x, y) {
           const dt = reduce.matches
             ? 0
             : Math.max(0, Math.min(0.065, t - lastTime));
           lastTime = t;
+          if (!press) {
+            aimX *= Math.exp(-dt * 6);
+            aimY *= Math.exp(-dt * 6);
+          }
           const idle = reduce.matches ? 0 : 0.22;
           const yaw = x * 0.57 + aimX * 0.75 + idle * Math.sin(t * 0.78);
           const pitch = y * 0.5 + aimY * 0.7 + idle * Math.cos(t * 0.6);
@@ -4242,8 +4608,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             "deg) rotateY(" +
             yaw * 8 +
             "deg)";
-          button.style.setProperty("--shine", 30 + yaw * 19 + "%");
           if (surface) surface(t, yaw, pitch);
+          else {
+            button.style.setProperty("--shine", 30 + yaw * 19 + "%");
+            button.style.setProperty("--shine-angle", yaw * 22 + "deg");
+          }
           c.clearRect(0, 0, d, d);
           c.save();
           c.beginPath();
@@ -4286,7 +4655,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           draw,
           resize,
           dragged: () => swiped,
-          shake: () => {
+          swirl: () => {
             vortex = 1.65;
           },
         };
@@ -4386,6 +4755,56 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const sky = document.getElementById("sky"),
           magic = document.getElementById("magic");
         let rear, front, w, h, cx, cy, d;
+        const trail = [];
+        let heartStart = null;
+        function drawHeart() {
+          heartStart = performance.now() / 1000;
+        }
+        // Hai ngôi sao đi từ chân đế lên hai phía mặt cầu, gặp nhau ở giữa.
+        function heart(time) {
+          const age = time - heartStart;
+          const progress = Math.min(1, Math.max(0, age / .8));
+          const reach = Math.min(d * .53, (w - cx) * .93);
+          const fade = Math.min(1, Math.max(0, 1 - (age - .91) / .46));
+          front.save();
+          front.globalCompositeOperation = "lighter";
+          for (const side of [-1, 1]) {
+            front.beginPath();
+            for (let i = 0; i <= 100; i++) {
+              const u = progress * i / 100;
+              const a = (1 - u) * Math.PI;
+              const z = .18 * Math.sin(2 * a + time * .8);
+              const p = project(
+                side * reach / d * Math.sin(a) ** 3,
+                -(13 * Math.cos(a) - 5 * Math.cos(2*a) -
+                  2 * Math.cos(3*a) - Math.cos(4*a)) * .029,
+                z, d,
+              );
+              const x = cx + p.x, y = cy - d * .183 + p.y;
+              front.lineTo(x, y);
+              if (i === 100) {
+                front.strokeStyle = "#ffe7aa";
+                front.globalAlpha = fade * .84;
+                front.lineWidth = 1.4;
+                front.stroke();
+                glint(front, x, y, d * .042 * fade);
+              } else if (i % 2 === 0) {
+                const scatter = d * .038 * (1 - i / 100);
+                spark(front, i % 4 ? gold : pink,
+                  x + scatter * Math.sin(i * 34),
+                  y + scatter * Math.cos(i * 7),
+                  d * .024 * p.scale, fade * (.3 + .64 * i / 100));
+              }
+            }
+          }
+          front.restore();
+        }
+        function trace(x, y) {
+          const last = trail.at(-1);
+          const now = performance.now() / 1000;
+          if (last && now - last.at < .016) return;
+          trail.push({ x, y, at: now, drift: Math.random() * 30 - 15 });
+        }
         const dust = Array.from({ length: 420 }, () => ({
           a: random() * TAU,
           spread: (random() - 0.5) ** 3 * 0.42,
@@ -4393,11 +4812,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           shimmer: random() * TAU,
         }));
         function resize(width, height, rect) {
+          trail.length = 0;
           w = width;
           h = height;
-          rear = resizeCanvas(sky, w, h);
-          front = resizeCanvas(magic, w, h);
-          cx = w * 0.5;
+          rear = resizeCanvas(sky, w, h, 1.25);
+          front = resizeCanvas(magic, w, h, 1.25);
+          cx = rect.left + rect.width / 2;
           cy = rect.top + rect.height * 0.61;
           d = rect.width;
         }
@@ -4408,12 +4828,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           const wide = w > h;
           moonlight(
             rear,
-            w * (wide ? 0.748 : 0.735),
-            h * (wide ? 0.375 : 0.331),
-            Math.min(w * 0.046, h * 0.047),
+            wide ? cx + d * 0.34 : w * 0.865,
+            wide ? cy - d * 0.53 : h * 0.327,
+            Math.min(w * 0.042, h * 0.037),
             time,
           );
-          const radius = Math.min((w * 0.47) / d, 0.76);
+          const radius = Math.min((w - cx - 10) / d, wide ? 0.55 : 0.62);
           const angle = time * 0.78;
           function orbit(a, spread) {
             const z = Math.sin(a);
@@ -4460,6 +4880,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             const p = orbit(a, 0);
             glint(p.c, p.x, p.y, d * 0.04 * p.s);
           }
+          if (heartStart !== null) {
+            if (time - heartStart < 1.4 && !reduce.matches) heart(time);
+            else heartStart = null;
+          }
+          // Bụi sao theo đầu ngón tay, rơi nhẹ sau khi vuốt.
+          while (trail.length && time - trail[0].at > .65) trail.shift();
+          for (const point of trail) {
+            const age = Math.max(0, time - point.at) / .65;
+            const x = point.x + point.drift * age;
+            const y = point.y + 52 * age * age;
+            spark(front, gold, x, y, 13 * (1 - age), 1 - age);
+            if (Math.abs(point.drift) > 10)
+              glint(front, x, y, 8 * (1 - age));
+          }
           // Sao băng bay phía sau dòng chữ.
           const t = time % 6;
           if (t < 1.5) {
@@ -4476,7 +4910,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
               );
           }
         }
-        return { resize, draw };
+        return { resize, draw, trace, drawHeart, clearHeart: () => { heartStart = null; } };
       }
 
       // Các cụm lá và quả châu được vẽ một lần, sau đó đặt trong không gian 3D.
@@ -4877,8 +5311,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
       }
 
-      function createShow(canvas) {
-        const tree = makeTree();
+      function createShow(canvas, tree) {
         let pulse;
         const stars = Array.from({ length: 310 }, () => [
           random(),
@@ -4903,7 +5336,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         function resize() {
           w = canvas.clientWidth;
           h = canvas.clientHeight;
-          c = resizeCanvas(canvas, w, h);
+          c = resizeCanvas(canvas, w, h, 1.6);
           const title = document
             .querySelector(".wishText")
             .getBoundingClientRect();
@@ -4931,6 +5364,32 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             $("wishes").style.setProperty("--treetop", oy - 0.56 * size + "px");
           }
         }
+        // Cổng ánh sao ôm lấy cây thông, lấy ngôi sao trên đỉnh làm mốc.
+        function drawHalo() {
+          c.save();
+          c.translate(ox, oy);
+          const radius = Math.min(size * .96, w * .46);
+          const light = c.createRadialGradient(0, 0, 0, 0, 0, size * 1.08);
+          light.addColorStop(0, "#ffb03462");
+          light.addColorStop(.72, "#ffc15f16");
+          light.addColorStop(1, "#efcb7c00");
+          c.fillStyle = light;
+          c.fillRect(-size * 1.1, -size * 1.1, size * 2.2, size * 2.2);
+          c.strokeStyle = "#ffd37970";
+          c.lineWidth = .9;
+          c.beginPath();
+          c.ellipse(0, 0, radius, size * .9, 0, 0, TAU);
+          c.stroke();
+          for (let i = 0; i < 96; i++) {
+            const a = TAU * i / 96;
+            const x = Math.cos(a) * radius;
+            const y = Math.sin(a) * size * .9;
+            const shimmer = .5 + .5 * Math.cos(age * 2.5 + a * 6);
+            if (i % 12 === 0) glint(c, x, y, size * (.027 + .018 * shimmer));
+            else spark(c, gold, x, y, size * .021, .32 + .58 * shimmer);
+          }
+          c.restore();
+        }
         function drawTree(dt, still) {
           if (!pointer && !still) {
             rotation += dt * (0.135 + spin);
@@ -4938,6 +5397,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             pitch *= Math.exp(-dt * 1.8);
           }
           if (pulse && age - pulse.at > 1) pulse = null;
+          drawHalo();
           paintFir(
             c,
             tree,
@@ -4953,7 +5413,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
         function paint(now) {
           const still = reduce.matches;
-          if (!still && now - prev < (scene === "tree" ? 28 : 15)) {
+          if (!still && now - prev < (scene === "tree" || touchScreen.matches ? 28 : 15)) {
             frame = requestAnimationFrame(paint);
             return;
           }
@@ -5489,7 +5949,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         let content = `<polyline points="${path}" stroke="#b9995b" stroke-width="1.6" fill="none"/>`;
         for (let i = 0; i < count; i++) {
           const [x, y] = point((i + 0.5) / count);
-          const color = ["#ffc44b", "#fe334e", "#ffd471", "#20dcab", "#ffbd37"][
+          const color = ["#ffc44b", "#ffdd94", "#ffd471", "#fff3ba", "#ffbd37"][
             i % 5
           ];
           content += `<g transform="translate(${x} ${y}) rotate(${-18 * Math.sin(x * 0.14)})">
@@ -5504,14 +5964,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         wire.innerHTML = content;
       }
       stringLights();
-      window.addEventListener("resize", stringLights);
       // Giữ nguyên mã cũ của ba lựa chọn còn lại để vé đã nhận vẫn đúng.
       const outings = [
         {
           id: "0",
           icon: "dinner",
           title: "Bữa tối lãng mạn",
-          note: "Ăn xong mình nắm tay đi ngắm đèn nhé!",
+          note: "Ăn xong mình nắm tay đi dạo nhé!",
         },
         {
           id: "1",
@@ -5645,9 +6104,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         card.height = 540;
         const p = card.getContext("2d");
         const paper = p.createLinearGradient(0, 0, 900, 540);
-        paper.addColorStop(0, "#600d24");
-        paper.addColorStop(0.52, "#ac263e");
-        paper.addColorStop(1, "#530721");
+        paper.addColorStop(0, "#ab0c32");
+        paper.addColorStop(0.52, "#d62a48");
+        paper.addColorStop(1, "#920c34");
         p.fillStyle = paper;
         p.fillRect(0, 0, 900, 540);
         p.strokeStyle = "#f9cc80";
@@ -5664,7 +6123,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         p.font = "bold 30px Arial";
         p.fillText("✦   P H I Ế U   0" + (i + 1) + "   ✦", 450, 88);
         p.font = "42px Vibes,serif";
-        p.fillText("Dành riêng cho vợ yêu", 450, 154);
+        p.fillText("Dành riêng cho Em Bé", 450, 154);
         p.font = "bold 31px Georgia,serif";
         p.fillText("Thanh Lập   ♥   Nguyễn Sa", 450, 475);
         p.fillStyle = "#fff6da";
@@ -5900,8 +6359,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const canvas = $("snow");
       const ctx = canvas.getContext("2d");
       const orbit = globeLights();
+      const christmasTree = makeTree();
       const globeRender = crystalGlobe();
-      const show = createShow($("lights"));
+      const show = createShow($("lights"), christmasTree);
       let tiltX = 0,
         tiltY = 0,
         mouseX = 0,
@@ -5910,7 +6370,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         scene = "tree",
         trigger,
         parcelTimer,
-        shake;
+        opening;
       // Mỗi lần tải trang bắt đầu với ba hộp đóng. Vé đã chốt chỉ hiện khi mở hộp Hẹn hò.
       const opened = new Set();
       let watched = false;
@@ -5927,16 +6387,54 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       $("home").addEventListener("pointerleave", () => {
         mouseX = mouseY = 0;
       });
+      // Các tinh thể ở gần xoay quanh hai trục và lệch theo góc nhìn.
+      const crystal = new Path2D();
+      for (let i = 0; i < 6; i++) {
+        const a = i * TAU / 6;
+        const x = Math.cos(a), y = Math.sin(a);
+        crystal.moveTo(0, 0);
+        crystal.lineTo(x, y);
+        for (const side of [-1, 1]) {
+          crystal.moveTo(x * .51, y * .51);
+          crystal.lineTo(x * .78 + side * y * .27, y * .78 - side * x * .27);
+        }
+      }
+      function snowCrystals(t) {
+        ctx.save();
+        ctx.strokeStyle = "#fff1cf";
+        ctx.lineCap = "round";
+        const count = width < 600 ? 5 : 10;
+        for (let i = 0; i < count; i++) {
+          const phase = i * 2.4;
+          const z = .48 + .34 * Math.cos(.42 * t + phase);
+          const fall = (i / count + t * (.022 + .004 * (i % 3))) % 1;
+          const side = i % 2 ? 1 : -1;
+          const x = side * (.29 + .085 * Math.sin(.6 * t + phase)) + tiltX * z * .045;
+          const p = project(x, 0, z, width);
+          const radius = (5 + 7 * z) * p.scale;
+          ctx.save();
+          ctx.translate(width / 2 + p.x, (height + 60) * fall - 30 + 18 * tiltY * z);
+          ctx.rotate(.5 * t + phase);
+          ctx.scale(radius * Math.cos(.88 * t + phase), radius);
+          ctx.rotate(.27 * t);
+          ctx.globalAlpha = (.26 + .44 * z) * (opening ? .4 : 1);
+          ctx.lineWidth = 1.45 / radius;
+          ctx.stroke(crystal);
+          ctx.restore();
+        }
+        ctx.restore();
+      }
       let width, height, flakes, frame, last;
       function resetSnow() {
         cancelAnimationFrame(frame);
         width = innerWidth;
         height = innerHeight;
-        resizeCanvas(canvas, width, height);
+        if (panel === "wishes") show.resize();
+        if (panel) return;
+        resizeCanvas(canvas, width, height, 1.25);
         $("globe").style.transform = "";
         orbit.resize(width, height, $("globe").getBoundingClientRect());
         globeRender.resize();
-        if (panel === "wishes") show.resize();
         flakes = Array.from(
           { length: Math.min(270, Math.ceil((width * height) / 5100) + 40) },
           () => {
@@ -5965,6 +6463,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           const dt = Math.min(80, now - last) / 1000;
           last = now;
           ctx.clearRect(0, 0, width, height);
+          snowCrystals(time);
           for (const f of flakes) {
             f.y += dt * (12 + f.r * 13);
             f.x += dt * (6 + Math.sin(now * 0.001 + f.phase) * 11);
@@ -5983,7 +6482,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         if (!reduce.matches) frame = requestAnimationFrame(snow);
       }
       resetSnow();
-      window.addEventListener("resize", resetSnow);
+      let resizeFrame;
+      window.addEventListener("resize", () => {
+        cancelAnimationFrame(resizeFrame);
+        resizeFrame = requestAnimationFrame(() => {
+          stringLights();
+          resetSnow();
+        });
+      });
       reduce.addEventListener("change", resetSnow);
 
       function burst(count, origin = $("globe")) {
@@ -5994,7 +6500,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           const bit = document.createElement("span");
           bit.textContent = icons[n % 4];
           bit.style.cssText =
-            "left:50%;top:" +
+            "left:" + (rect.left + rect.width / 2) + "px;top:" +
             (rect.top + rect.height * 0.51) +
             "px;font-size:" +
             (12 + Math.random() * 19) +
@@ -6030,7 +6536,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         }
       }
       function chime(notes) {
-        if (!preference || !audio) return;
+        if (!musicEnabled || !output) return;
         notes.forEach((note, i) =>
           ring(note, audio.currentTime + 0.09 * i, 0.068, 1.6),
         );
@@ -6043,12 +6549,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         "Tuần lộc hỏi nhà mình có bánh quy không. Còn ông thì xin một tấm ảnh hai đứa cười thật tươi!",
       ];
       const littleNotes = [
-        "Anh vẫn thích hẹn hò với em. Nhất là vì hẹn xong, mình được về chung một nhà.",
+        "Có chuyện gì vui, người đầu tiên anh muốn kể cho nghe lúc nào cũng là em.",
         "Trời lạnh rồi. Tay trái anh để trong túi áo, tay phải để dành cho em.",
-        "Nếu có miếng cuối cùng trên đĩa, anh sẽ bảo anh no rồi. Em biết vì sao mà.",
-        "Anh thích cả những lúc hai đứa chẳng nói gì, chỉ ngồi cạnh nhau thôi.",
+        "Ông già Noel hỏi anh muốn quà gì. Anh xin nửa cái chăn em đang cuốn quanh người.",
+        "Giáng sinh vui vẻ nha em bé! Chúc em cười thật nhiều và được anh ôm thật lâu.",
         "Hôm nào em mệt, cứ tựa vào anh. Chuyện còn lại, để mai mình tính.",
-        "Mai sau có quên mình vừa kể gì, anh vẫn muốn quay sang kể cho em nghe.",
+        "Mai này tóc bạc, mình vẫn đi ngắm đèn Noel nhé. Anh sẽ mang kính để còn ngắm em.",
       ];
       const melody = [
         67, 72, 72, 74, 72, 71, 69, 69, 69, 74, 74, 76, 74, 72, 71, 67,
@@ -6091,7 +6597,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       };
       for (const sleigh of document.querySelectorAll(".flight")) {
         sleigh.onclick = () => {
-          startMusic();
           const r = sleigh.getBoundingClientRect();
           const delivery =
             panel === "wishes" && !noteIndex && !santaIndex
@@ -6170,7 +6675,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         if (opened.size < 2)
           $("gesture").textContent = opened.size
             ? "Em muốn mở hộp nào tiếp theo?"
-            : "Em muốn mở món nào trước?";
+            : "Em bé muốn mở món nào trước?";
       }
       let delivered = false;
       function deliverBoxes() {
@@ -6413,17 +6918,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         chime([79, 83, 86, 91]);
       };
       $("backToSky").onclick = () => $("postcardDialog").close();
-      $("whisper").onclick = () => {
-        const extra = $("afterthought");
-        extra.hidden = !extra.hidden;
-        $("whisper").setAttribute("aria-expanded", String(!extra.hidden));
-        if (!extra.hidden) {
-          chime([76, 79, 84]);
-          extra.scrollIntoView({
-            block: "nearest",
-            behavior: reduce.matches ? "instant" : "smooth",
-          });
-        }
+      $("whisper").ontoggle = () => {
+        if (!$("whisper").open) return;
+        chime([76, 79, 84]);
+        $("whisper").scrollIntoView({
+          block: "center",
+          behavior: reduce.matches ? "instant" : "smooth",
+        });
       };
       $("postcardDialog").onclick = (e) => {
         if (e.target === $("postcardDialog")) $("postcardDialog").close();
@@ -6433,8 +6934,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         hideMessage();
         clearTimeout(tipTimer);
         clearTimeout(parcelTimer);
-        shake?.cancel();
-        shake = null;
+        $("overlay").classList.toggle("arriving", !!opening && id === "wishes");
+        $("home").classList.remove("entering");
+        orbit.clearHeart();
+        opening?.cancel();
+        opening = null;
         show.stop();
         $("signature").textContent = "";
         for (const name of ["wishes", "paper", "parcel"])
@@ -6461,10 +6965,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         scene = tree ? "tree" : "fireworks";
         if (!tree) watched = true;
         let title = "Giáng sinh này…",
-          line = "Anh có ba món quà dành riêng cho em.";
+          line = "Anh có ba món quà dành riêng cho em bé.";
         let hint = opened.size
           ? "Em muốn mở hộp nào tiếp theo?"
-          : "Em muốn mở món nào trước?";
+          : "Em bé muốn mở món nào trước?";
         if (!tree) {
           title = "Merry Christmas";
           line = "Em bé ơi, anh yêu em!";
@@ -6527,28 +7031,31 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       function enterGlobe(event) {
         if (
-          shake ||
+          opening ||
           (event.currentTarget === $("globe") &&
             event.detail &&
             globeRender.dragged())
         )
           return;
-        startMusic();
         trigger = event.currentTarget;
         if (reduce.matches) return showWish("tree");
-        globeRender.shake();
-        burst(28);
-        shake = $("globe").animate(
-          [0, -6, 5, -3, 2, 0].map((deg, i) => ({
-            transform:
-              "rotate(" + deg + "deg) scale(" + (i === 5 ? 1.14 : 1) + ")",
-          })),
-          620,
+        globeRender.swirl();
+        orbit.drawHeart();
+        chime([76, 79, 83]);
+        $("home").classList.add("entering");
+        opening = $("globe").animate(
+          [
+            { opacity: 1, offset: 0 },
+            { opacity: 1, offset: .74 },
+            { opacity: .28, offset: 1 },
+          ],
+          { duration: 1180, fill: "forwards" },
         );
-        shake.onfinish = () => showWish("tree");
+        opening.onfinish = () => showWish("tree");
       }
       $("globe").onclick = $("open").onclick = enterGlobe;
       function showPaper(id, deliver = false) {
+        if (id === "letter") $("whisper").open = false;
         for (const item of ["letter", "dates", "gift", "coupons"])
           $(item).hidden = item !== id;
         $("letter").classList.toggle("delivered", deliver);
@@ -6624,7 +7131,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       document.addEventListener("keydown", (e) => {
         if (e.key !== "Escape" || $("postcardDialog").open) return;
         if (!message.hidden) hideMessage();
-        else if (panel || shake) leave();
+        else if (panel || opening) leave();
       });
     </script>
   </body>
