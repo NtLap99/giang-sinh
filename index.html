@@ -308,10 +308,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         );
         filter: blur(4px);
       }
-      #bears {
+      #bears, #globeArt {
         width: 100%;
         display: block;
         user-select: none;
+        pointer-events: none;
       }
       i {
         height: 8%;
@@ -471,11 +472,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         width: 16%;
         aspect-ratio: 4/5;
         transform: rotate(9deg);
-        background: #2269a3 var(--bears) center / 98% auto no-repeat;
+        background: #2269a3;
         border: 4px solid #fffaf0;
         outline: 3px dotted #fffaf0;
         box-shadow: inset 0 0 0 1px #e6b053;
         filter: drop-shadow(1px 2px 2px #43160150);
+      }
+      #stampArt {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: 98%;
       }
       .postmark {
         position: absolute;
@@ -2282,9 +2289,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         user-select: none;
         -webkit-user-select: none;
       }
-      #bears {
-        pointer-events: none;
-      }
       #glass,
       #flurry {
         position: absolute;
@@ -2293,7 +2297,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         width: 100%;
         pointer-events: none;
       }
-      #globe.rendered #bears {
+      #globe.rendered #globeArt {
         opacity: 0;
       }
       #globe.rendered .shine {
@@ -3881,6 +3885,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           alt="Đôi gấu ôm nhau dưới cây thông trong quả cầu tuyết"
           draggable="false"
         />
+        <canvas id="globeArt" width="1254" height="1254" aria-hidden="true" hidden></canvas>
         <canvas id="glass" aria-hidden="true"></canvas>
         <canvas id="flurry" aria-hidden="true"></canvas>
         <span class="shine"></span>
@@ -4065,6 +4070,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <div class="stationery">
             <svg class="sprig" aria-hidden="true"><use href="#sprig" /></svg>
             <div class="stamp" aria-hidden="true">
+              <canvas id="stampArt" width="180" height="180"></canvas>
               <span class="postmark">24 · 12<br />♥</span>
             </div>
             <h2 id="salutation">Em bé ơi,</h2>
@@ -4493,11 +4499,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       float r=length(p);
       vec4 base=texture2D(art,uv);
       if(uv.y>.73){
-        // Đế gỗ hình trụ, viền kim loại bắt sáng khi nghiêng.
+        // Ánh phản chiếu chạy trên men đỏ khi nghiêng quả cầu.
         float shine=spot(uv,vec2(.43+look.x*.24,.9),vec2(.082,.14));
         base.rgb+=vec3(1.,.68,.29)*shine*.22*base.a;
       }
-      if(r<1. && uv.y<.766){
+      float rimY=.759-.23*(uv.x-.494)*(uv.x-.494);
+      if(r<1. && uv.y<rimY){
         float z=sqrt(max(0.,1.-dot(p,p)));
         vec3 n=vec3(p,z);
         vec3 incident=vec3(0.,0.,-1.);
@@ -4561,7 +4568,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         light+=vec3(1.,.84,.49)*exp(-lamp*lamp*31.-band*band*1500.)
               *(1.-smoothstep(.36,.61,abs(g.x)))*.64;
         col+=light*(1.-.65*col);
-        float blend=(1.-smoothstep(.986,1.,r))*(1.-smoothstep(.693,.76,uv.y));
+        float blend=(1.-smoothstep(.986,1.,r))*(1.-smoothstep(rimY-.06,rimY,uv.y));
         base.rgb=mix(base.rgb,col,blend);
         base.a=max(base.a,blend);
       }
@@ -4623,9 +4630,94 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         };
       }
 
+      // Vẽ một lần theo tọa độ ảnh 1254 × 1254, dùng chung cho kính, tem và bưu thiếp.
+      function paintGlobeArt(canvas, bears) {
+        const c = canvas.getContext("2d");
+        c.drawImage(bears, 0, 0, 1254, 956, 0, 0, 1254, 956);
+        c.save();
+        c.translate(620, 0);
+        c.lineJoin = c.lineCap = "round";
+        function finish(x1, y1, x2, y2, colors) {
+          const g = c.createLinearGradient(x1, y1, x2, y2);
+          colors.forEach((color, i) => g.addColorStop(i / (colors.length - 1), color));
+          return g;
+        }
+        const metal = finish(-455, 0, 455, 0, [
+          "#8d410d", "#ffcd68", "#fffee0", "#ed9e27", "#a14a12", "#ffe399",
+          "#fff6b9", "#ffbe42", "#a75512", "#ffcc64", "#ffffd5", "#ce7617", "#713008",
+        ]);
+        const ruby = finish(-445, 0, 445, 0, [
+          "#390419", "#890621", "#ff6061", "#c11030", "#830522", "#a40b27",
+          "#d51a36", "#a00522", "#71021e", "#ac0628", "#f34443", "#78021b", "#340316",
+        ]);
+        function band(path, fill, edge = "#531018", width = 3) {
+          const shape = new Path2D(path);
+          c.fillStyle = fill;
+          c.fill(shape);
+          c.strokeStyle = edge;
+          c.lineWidth = width;
+          c.stroke(shape);
+        }
+        // Các vòng viền ôm theo đường cong của đế.
+        band("M-454 1145 Q0 1230 454 1145 V1171 C454 1257 -454 1257 -454 1171Z", "#51091d");
+        band("M-425 1105 Q0 1180 425 1105 Q464 1128 464 1159 C464 1241 -464 1241 -464 1159 Q-464 1128 -425 1105Z", metal);
+        const enamel = "M-382 960 C-375 1060 -454 1072 -454 1141 C-454 1216 454 1216 454 1141 C454 1072 375 1060 382 960Z";
+        band(enamel, ruby);
+        band(enamel, finish(0, 982, 0, 1199, [
+          "#320016e6", "#70021a40", "#ff6b490a", "#3900128f", "#ff825250", "#480013de",
+        ]));
+        band("M-445 1110 C-443 1183 443 1183 445 1110 L450 1120 C450 1195 -450 1195 -450 1120Z", metal);
+        band("M-388 916 Q0 986 388 916 Q407 917 406 946 C404 1018 -404 1018 -406 946 Q-407 917 -388 916Z", metal);
+        band("M-405 937 C-401 1003 401 1003 405 937 V953 C402 1020 -402 1020 -405 953Z", ruby, "#ffdd84");
+        band("M-401 957 C-397 1023 397 1023 401 957 L391 976 C381 1038 -381 1038 -391 976Z", metal);
+        c.strokeStyle = "#fff1b3";
+        c.lineWidth = 3;
+        c.stroke(new Path2D("M-385 921 Q0 991 385 921 M-458 1155 C-452 1233 452 1233 458 1155"));
+
+        // Hoa văn mạ vàng và bông tuyết hai bên trái tim.
+        c.shadowColor = "#41071b";
+        c.shadowOffsetY = 4;
+        c.shadowBlur = 4;
+        for (const side of [-1, 1]) {
+          c.save();
+          c.scale(side, 1);
+          c.strokeStyle = "#ffdf8a";
+          c.lineWidth = 4;
+          c.stroke(new Path2D("M66 1099 C116 1054 155 1050 198 1080 C237 1106 267 1097 266 1076 C265 1060 243 1064 249 1078 M101 1074 Q144 1062 188 1097 M121 1066 Q144 1055 171 1038"));
+          c.fillStyle = metal;
+          for (const [x, y, angle] of [[178,1035,-.45], [188,1096,.64], [117,1055,-.55], [148,1091,.55]]) {
+            c.beginPath();
+            c.ellipse(x, y, 13, 5, angle, 0, TAU);
+            c.fill();
+          }
+          c.translate(318, 1080);
+          c.scale(21, 24);
+          c.lineWidth = .17;
+          c.stroke(crystal);
+          c.restore();
+        }
+        c.translate(0, 1086);
+        const heart = new Path2D($("signatureHeart").getAttribute("d"));
+        c.scale(5.8, 5.8);
+        c.translate(-12, -12);
+        c.fillStyle = finish(4, 1, 17, 22, ["#fff8cb", "#ffcb4f", "#ca6610", "#ffda6f", "#fff4b7"]);
+        c.strokeStyle = "#762706";
+        c.lineWidth = 2.3;
+        c.stroke(heart);
+        c.fill(heart);
+        c.shadowColor = "transparent";
+        c.strokeStyle = "#ffe192";
+        c.lineWidth = 1.1;
+        c.stroke(heart);
+        c.strokeStyle = "#fff9e1";
+        c.lineWidth = .7;
+        c.stroke(new Path2D("M3 7Q4 3 8 4 M14 5Q17 2 20 5"));
+        c.restore();
+      }
+
       function crystalGlobe() {
         const button = $("globe"),
-          art = $("bears"),
+          art = $("globeArt"),
           glass = $("glass"),
           flurry = $("flurry");
         let surface,
@@ -4665,7 +4757,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           button.classList.remove("rendered");
         });
         glass.addEventListener("webglcontextrestored", init);
-        Promise.all([art.decode(), $("landscape").decode()])
+        const artwork = $("bears").decode().then(() => {
+          paintGlobeArt(art, $("bears"));
+          $("stampArt").getContext("2d").drawImage(art, 0, 0, 180, 180);
+          $("bears").hidden = true;
+          art.hidden = false;
+        });
+        Promise.all([artwork, $("landscape").decode()])
           .then(init)
           .catch((error) => console.warn("Không tải được cảnh trong quả cầu", error));
         function resize() {
@@ -6526,7 +6624,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         "--landscape",
         'url("' + $("landscape").src + '")',
       );
-      $("letter").style.setProperty("--bears", 'url("' + $("bears").src + '")');
       const reduce = matchMedia("(prefers-reduced-motion: reduce)");
       const canvas = $("snow");
       const ctx = canvas.getContext("2d");
@@ -7044,8 +7141,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           c.beginPath();
           c.ellipse(600, 937, 305, 29, 0, 0, TAU);
           c.fill();
-          if ($("bears").naturalWidth)
-            c.drawImage($("bears"), 303, 363, 594, 594);
+          c.drawImage($("globeArt").hidden ? $("bears") : $("globeArt"), 303, 363, 594, 594);
           c.restore();
           c.lineWidth = 4;
           c.strokeStyle = "#c39954";
