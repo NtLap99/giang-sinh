@@ -2833,6 +2833,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             stroke="#fcc055"
           />
         </symbol>
+        <path
+          id="signatureHeart"
+          d="M12 21C8 17 1 13 1 7a5.7 5.7 0 0 1 11-1 5.7 5.7 0 0 1 11 1c0 6-7 10-11 14Z"
+        />
         <symbol id="goldStar" viewBox="0 0 100 100">
           <g id="point">
             <path
@@ -5377,11 +5381,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           cy = height / 2;
         const left = w / 2 - cx,
           top = center - cy;
-        const starRadius = size * 0.22;
+        const heartRadius = size * 0.22;
         pen.font = "100px Vibes, serif";
         const length =
           Math.max(...names.map((name) => pen.measureText(name).width)) / 100;
-        const column = stacked ? width * 0.8 : width * 0.44 - starRadius;
+        const column = stacked ? width * 0.8 : width * 0.44 - heartRadius;
         const fontSize = Math.min(
           column / length,
           size * (stacked ? 0.43 : 0.56),
@@ -5393,7 +5397,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           const side = i * 2 - 1;
           const x = stacked
             ? cx
-            : cx + side * (column / 2 + starRadius + width * 0.027);
+            : cx + side * (column / 2 + heartRadius + width * 0.027);
           const y = stacked ? cy + side * size * 0.72 : cy;
           const metrics = pen.measureText(name);
           pen.fillText(
@@ -5406,8 +5410,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             column,
           );
         }
-        glint(pen, cx, cy, starRadius);
-        // Lấy mẫu một lần từ lớp chữ, kể cả dấu tiếng Việt.
+        // Căn giữa trái tim SVG 24 × 24 trước khi lấy mẫu các hạt sáng.
+        pen.save();
+        pen.translate(cx - heartRadius, cy - heartRadius);
+        pen.scale(heartRadius / 12, heartRadius / 12);
+        pen.fill(new Path2D($("signatureHeart").getAttribute("d")));
+        pen.restore();
+        // Lấy mẫu một lần từ lớp chữ, kể cả dấu tiếng Việt và trái tim.
         const pixels = pen.getImageData(0, 0, ink.width, ink.height).data;
         const scale = ink.width / width;
         const step = Math.max(1, Math.round((fontSize * scale) / 32));
@@ -5440,7 +5449,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             c.drawImage(ink, left, top, width, height);
             c.restore();
             if (!$("signature").textContent)
-              $("signature").textContent = names.join(" ✦ ");
+              $("signature").textContent = names.join(" ♥ ");
           }
           const radius = Math.max(3, Math.min(7, fontSize * 0.073));
           for (const p of sparks) {
@@ -6334,7 +6343,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           c.strokeStyle = "#c39954";
           c.strokeRect(51, 51, 1098, 946);
           textLine(
-            "Thanh Lập  ✦  Nguyễn Sa",
+            "Thanh Lập  ♥  Nguyễn Sa",
             1114,
             "bold 63px Georgia,serif",
             "#9c162b",
